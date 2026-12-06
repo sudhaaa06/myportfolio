@@ -30,7 +30,7 @@ export const CustomCursor = () => {
     return (
         <>
             <motion.div
-                className="fixed top-0 left-0 w-8 h-8 border-2 border-[#059669]/60 rounded-full pointer-events-none z-50"
+                className="fixed top-0 left-0 w-8 h-8 border-2 border-[#D4AF37]/80 rounded-full pointer-events-none z-50"
                 animate={{
                     x: mousePosition.x - 16,
                     y: mousePosition.y - 16,
@@ -39,7 +39,7 @@ export const CustomCursor = () => {
                 transition={{ type: 'spring', stiffness: 500, damping: 28 }}
             />
             <motion.div
-                className="fixed top-0 left-0 w-2 h-2 bg-[#059669] rounded-full pointer-events-none z-50"
+                className="fixed top-0 left-0 w-2 h-2 bg-[#F4C430] rounded-full pointer-events-none z-50 shadow-[0_0_8px_rgba(244,196,48,0.85)]"
                 animate={{
                     x: mousePosition.x - 4,
                     y: mousePosition.y - 4,

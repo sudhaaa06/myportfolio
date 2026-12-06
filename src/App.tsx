@@ -16,7 +16,7 @@ function App() {
   const [hasEntered, setHasEntered] = useState(false);
 
   return (
-    <div className="bg-[#FAFAFA] min-h-screen text-[#18181B] selection:bg-[#059669]/20 selection:text-[#059669]">
+    <div className="bg-[#050505] min-h-screen text-white selection:bg-[#D4AF37]/40 selection:text-[#FFF1B8]">
       <CustomCursor />
       <ScrollProgress />
 

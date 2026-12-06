@@ -1,39 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #FAFAFA;
-  --bg-surface: #FFFFFF;
-  --text-primary: #18181B;
-  --text-muted: #52525B;
-  --border: #E4E4E7;
-  --accent: #059669;
-  --accent-hover: #047857;
-  --accent-text: #FFFFFF;
+  --bg-primary: #050505;
+  --bg-surface: #121212;
+  --bg-elevated: #1A1A1A;
+  --text-primary: #FFFFFF;
+  --text-muted: #D4D4D8;
+  --border: rgba(212, 175, 55, 0.25);
+  --accent: #D4AF37;
+  --accent-hover: #F4C430;
+  --accent-text: #050505;
 }
 
 @theme {
-  --color-bg-primary: #FAFAFA;
-  --color-bg-surface: #FFFFFF;
-  --color-text-primary: #18181B;
-  --color-text-muted: #52525B;
-  --color-border-custom: #E4E4E7;
-  --color-accent: #059669;
-  --color-accent-hover: #047857;
-  --color-accent-text: #FFFFFF;
+  --color-bg-primary: #050505;
+  --color-bg-surface: #121212;
+  --color-bg-elevated: #1A1A1A;
+  --color-text-primary: #FFFFFF;
+  --color-border-custom: rgba(212, 175, 55, 0.25);
+  --color-accent: #D4AF37;
+  --color-accent-hover: #F4C430;
+  --color-accent-text: #050505;
 
-  --color-gold: #059669;
-  --color-gold-light: #10B981;
-  --color-charcoal: #FAFAFA;
-  --color-black-rich: #FAFAFA;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F4C430;
+  --color-gold-cream: #FFF1B8;
+  --color-charcoal: #1A1A1A;
+  --color-black-rich: #050505;
 
   --font-serif: 'Times New Roman', Times, 'Tinos', Georgia, serif;
   --font-sans: 'Times New Roman', Times, 'Tinos', Georgia, serif;
   --font-display: 'Times New Roman', Times, 'Tinos', Georgia, serif;
   --font-outfit: 'Times New Roman', Times, 'Tinos', Georgia, serif;
+  --font-signature: 'Mrs Saint Delafield', cursive;
 
-  --color-primary: #059669;
-  --color-secondary: #047857;
+  --color-primary: #D4AF37;
+  --color-secondary: #1A1A1A;
 
   --animate-spin-slow: spin 10s linear infinite;
   --animate-typing: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
@@ -47,17 +50,17 @@ body {
 }
 
 ::selection {
-  background-color: rgba(5, 150, 105, 0.2);
-  color: #059669;
+  background-color: rgba(212, 175, 55, 0.4);
+  color: #FFF1B8;
 }
 
 /* Glassmorphism utilities */
 .glass {
-  @apply backdrop-blur-lg bg-white/85 border border-[#E4E4E7];
+  @apply backdrop-blur-lg bg-[#141414]/80 border border-[#D4AF37]/25;
 }
 
 .glass-hover {
-  @apply hover:bg-white transition-colors duration-300;
+  @apply hover:bg-[#1A1A1A]/90 transition-colors duration-300;
 }
 
 @keyframes blob {
@@ -88,4 +91,62 @@ body {
 
 .animation-delay-4000 {
   animation-delay: 4s;
+}
+
+/* Custom Step-Bouncing Gold Loader */
+.loader {
+  width: 40px;
+  height: 30px;
+  --c: no-repeat linear-gradient(#D4AF37 0 0);
+  background:
+    var(--c) 0    100%/8px 30px,
+    var(--c) 50%  100%/8px 20px,
+    var(--c) 100% 100%/8px 10px;
+  position: relative;
+  clip-path: inset(-100% 0);
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.55));
+}
+
+.loader:before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFF1B8;
+  box-shadow: 0 0 10px rgba(244, 196, 48, 0.85);
+  left: -16px;
+  top: 0;
+  animation:
+    l5-1 2s   linear infinite,
+    l5-2 0.5s cubic-bezier(0,200,.8,200) infinite;
+}
+
+@keyframes l5-1 {
+  0%   { left: -16px; transform: translateY(-8px); }
+  100% { left: calc(100% + 8px); transform: translateY(22px); }
+}
+
+@keyframes l5-2 {
+  100% { top: -0.1px; }
+}
+
+/* Smooth Horizontal Skills Marquee */
+@keyframes skills-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.skills-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: skills-marquee var(--marquee-duration, 52s) linear infinite;
+}
+
+.skills-marquee-wrapper:hover .skills-marquee-track {
+  animation-play-state: paused;
 }

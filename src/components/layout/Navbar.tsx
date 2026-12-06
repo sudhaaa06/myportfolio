@@ -23,7 +23,9 @@ export const Navbar = () => {
     return (
         <nav
             className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-                scrolled ? "bg-white/90 backdrop-blur-md border-b border-[#E4E4E7] shadow-sm" : "bg-transparent"
+                scrolled
+                    ? "bg-[#050505]/90 backdrop-blur-md border-b border-[#D4AF37]/20 shadow-[0_8px_30px_rgba(0,0,0,0.85)]"
+                    : "bg-transparent"
             }`}
         >
             <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
@@ -36,14 +38,14 @@ export const Navbar = () => {
                         <a
                             key={link.name}
                             href={link.href}
-                            className="text-[#52525B] hover:text-[#059669] transition-colors text-sm uppercase tracking-widest font-medium"
+                            className="text-gray-300 hover:text-[#F4C430] transition-colors text-sm uppercase tracking-widest font-medium"
                         >
                             {link.name}
                         </a>
                     ))}
                     <a
                         href="#contact"
-                        className="px-6 py-2 rounded-full border border-[#059669] text-[#059669] hover:bg-[#059669] hover:text-white transition-all duration-300 text-sm font-bold uppercase tracking-wider hover:shadow-[0_0_15px_rgba(5,150,105,0.25)]"
+                        className="px-6 py-2 rounded-full border border-[#D4AF37] text-[#F4C430] hover:bg-[#D4AF37] hover:text-[#050505] transition-all duration-300 text-sm font-bold uppercase tracking-wider hover:shadow-[0_0_20px_rgba(212,175,55,0.45)]"
                     >
                         Hire Me
                     </a>
@@ -53,7 +55,7 @@ export const Navbar = () => {
                 <div className="md:hidden">
                     <button
                         onClick={() => setIsOpen(!isOpen)}
-                        className="text-[#18181B] hover:text-[#059669] transition-colors p-1"
+                        className="text-white hover:text-[#F4C430] transition-colors p-1"
                         aria-label="Toggle menu"
                     >
                         {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -63,12 +65,12 @@ export const Navbar = () => {
 
             {/* Mobile Menu Overlay */}
             {isOpen && (
-                <div className="md:hidden absolute top-full left-0 w-full bg-white border-b border-[#E4E4E7] py-6 px-6 flex flex-col space-y-4 shadow-xl">
+                <div className="md:hidden absolute top-full left-0 w-full bg-[#121212]/95 backdrop-blur-lg border-b border-[#D4AF37]/30 py-6 px-6 flex flex-col space-y-4 shadow-2xl">
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
                             href={link.href}
-                            className="text-lg text-[#52525B] hover:text-[#059669] font-serif transition-colors"
+                            className="text-lg text-gray-300 hover:text-[#F4C430] font-serif transition-colors"
                             onClick={() => setIsOpen(false)}
                         >
                             {link.name}
@@ -77,7 +79,7 @@ export const Navbar = () => {
                     <a
                         href="#contact"
                         onClick={() => setIsOpen(false)}
-                        className="inline-block text-center px-6 py-2.5 rounded-full bg-[#059669] text-white font-bold uppercase text-sm tracking-wider shadow-sm"
+                        className="inline-block text-center px-6 py-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F4C430] text-[#050505] font-bold uppercase text-sm tracking-wider shadow-md"
                     >
                         Hire Me
                     </a>

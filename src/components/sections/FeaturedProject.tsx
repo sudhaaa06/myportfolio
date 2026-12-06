@@ -9,9 +9,9 @@ export const FeaturedProject = () => {
     ];
 
     return (
-        <SectionWrapper id="featured" className="bg-charcoal/30 relative py-24">
+        <SectionWrapper id="featured" className="bg-[#0D0D0D] relative py-24">
             {/* Background Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black-rich via-charcoal/20 to-black-rich pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#121212]/40 to-[#050505] pointer-events-none" />
 
             <div className="max-w-7xl mx-auto relative z-10 px-6">
                 <motion.div
@@ -21,10 +21,10 @@ export const FeaturedProject = () => {
                     viewport={{ once: true }}
                     className="mb-20 text-center"
                 >
-                    <h2 className="text-4xl md:text-5xl font-bold font-serif text-white mb-4">
-                        Featured <span className="text-gold">Masterpiece</span>
+                    <h2 className="text-5xl md:text-6xl font-normal font-signature text-white mb-4 tracking-normal px-2 py-1">
+                        Featured <span className="text-[#F4C430]">Masterpiece</span>
                     </h2>
-                    <div className="w-24 h-1 bg-gold/50 mx-auto rounded-full" />
+                    <div className="w-24 h-1 bg-[#D4AF37]/60 mx-auto rounded-full" />
                 </motion.div>
 
                 <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -36,11 +36,11 @@ export const FeaturedProject = () => {
                         transition={{ duration: 0.8 }}
                         viewport={{ once: true }}
                     >
-                        <div className="absolute -inset-1 bg-gradient-to-r from-gold to-yellow-600 rounded-2xl blur opacity-20 group-hover:opacity-60 transition duration-1000 group-hover:duration-200" />
-                        <div className="relative rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-black-rich aspect-video flex items-center justify-center group-hover:scale-[1.01] transition-transform duration-500">
+                        <div className="absolute -inset-1 bg-gradient-to-r from-[#D4AF37] to-[#F4C430] rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000 group-hover:duration-200" />
+                        <div className="relative rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-[#050505] aspect-video flex items-center justify-center group-hover:scale-[1.01] transition-transform duration-500">
                             {/* Placeholder for project screenshot */}
-                            <div className="absolute inset-0 bg-charcoal flex flex-col items-center justify-center text-gray-500 gap-4">
-                                <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center text-gold">
+                            <div className="absolute inset-0 bg-[#141414] flex flex-col items-center justify-center text-gray-500 gap-4">
+                                <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center text-[#D4AF37]">
                                     <Github size={32} />
                                 </div>
                                 <span className="font-mono text-sm tracking-widest uppercase">Project Preview</span>
@@ -63,7 +63,7 @@ export const FeaturedProject = () => {
                     >
                         <div>
                             <h3 className="text-3xl md:text-4xl font-bold mb-2 text-white font-serif">AIVPA</h3>
-                            <p className="text-gold font-medium tracking-wide uppercase text-sm">AI-Powered Virtual Productivity Assistant</p>
+                            <p className="text-[#F4C430] font-medium tracking-wide uppercase text-sm">AI-Powered Virtual Productivity Assistant</p>
                         </div>
 
                         <p className="text-gray-300 leading-relaxed text-lg font-light">
@@ -75,17 +75,17 @@ export const FeaturedProject = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {features.map((feature) => (
                                 <div key={feature} className="flex items-center gap-3 text-gray-400">
-                                    <CheckCircle size={18} className="text-gold" />
+                                    <CheckCircle size={18} className="text-[#D4AF37]" />
                                     <span className="font-light">{feature}</span>
                                 </div>
                             ))}
                         </div>
 
                         <div className="flex flex-wrap gap-4 pt-4">
-                            <a href="#" className="flex items-center gap-2 px-8 py-3 bg-gold hover:bg-yellow-400 text-black-rich rounded-full font-bold transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                            <a href="#" className="flex items-center gap-2 px-8 py-3 bg-[#D4AF37] hover:bg-[#F4C430] text-[#050505] rounded-full font-bold transition-all hover:shadow-[0_0_20px_rgba(212,175,55,0.45)]">
                                 <ExternalLink size={18} /> Live Demo
                             </a>
-                            <a href="#" className="flex items-center gap-2 px-8 py-3 border border-white/20 hover:border-white/40 hover:bg-white/5 rounded-full font-medium transition-all text-white">
+                            <a href="#" className="flex items-center gap-2 px-8 py-3 border border-white/20 hover:border-[#D4AF37] hover:bg-white/5 rounded-full font-medium transition-all text-white">
                                 <Github size={18} /> Source Code
                             </a>
                         </div>

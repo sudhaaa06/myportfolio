@@ -10,7 +10,7 @@ export const ScrollProgress = () => {
 
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#059669] via-[#10B981] to-[#047857] origin-left z-50 shadow-sm"
+            className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#B8860B] via-[#D4AF37] to-[#F4C430] origin-left z-50 shadow-[0_0_10px_rgba(212,175,55,0.55)]"
             style={{ scaleX }}
         />
     );
