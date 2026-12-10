@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import SectionWrapper from "../layout/SectionWrapper";
-import { Github, ExternalLink, Star, Brain, Sparkles, Lock, Layers } from "lucide-react";
+import { Github, ExternalLink, Star, Lock, Layers } from "lucide-react";
 
 interface Project {
     id: string;
@@ -10,16 +10,22 @@ interface Project {
     tags: string[];
     links: { github: string; external?: string };
     image?: string;
+    previewDomain?: string;
 }
 
 const otherProjects: Project[] = [
     {
-        id: "aiworksync",
-        title: "AIWorkSync",
-        badge: "AI Platform",
-        description: "AI-driven career growth platform with NLP-based skill matching (NLTK) to recommend personalized courses and job roles from user profiles.",
-        tags: ["Python", "Django", "PostgreSQL", "NLTK", "REST APIs"],
-        links: { github: "https://github.com/sudhaaa06", external: "https://github.com/sudhaaa06" }
+        id: "agrofarmercalculator",
+        title: "AgroFarmerCalculator",
+        badge: "AgriTech App",
+        description: "Smart agricultural and farm finance toolkit featuring satellite GPS land measurement (Leaflet), tractor and JCB calculators, crop expense analytics, and loan/EMI planning with Firebase sync.",
+        tags: ["React", "TypeScript", "Firebase", "Leaflet Maps", "Recharts"],
+        links: {
+            github: "https://github.com/sudhaaa06/AgroFarmerCalculator",
+            external: "https://agrofarmercalculator.vercel.app"
+        },
+        image: "/agrofarmer.png",
+        previewDomain: "agrofarmercalculator.vercel.app"
     },
     {
         id: "busora",
@@ -28,7 +34,8 @@ const otherProjects: Project[] = [
         description: "Smart public transit and bus navigation platform engineered during the hackathon, featuring real-time tracking, route optimization, and enhanced commuter connectivity.",
         tags: ["Python", "Flask", "IoT", "Real-Time Tracking", "Smart Transit APIs"],
         links: { github: "https://github.com/sudhaaa06/Busora", external: "https://busora.vercel.app" },
-        image: "/busora.jpg"
+        image: "/busora.jpg",
+        previewDomain: "busora.vercel.app"
     },
     {
         id: "aivpa",
@@ -41,6 +48,10 @@ const otherProjects: Project[] = [
 ];
 
 export const OtherProjects = () => {
+    const openProject = (url: string) => {
+        window.open(url, "_blank", "noopener,noreferrer");
+    };
+
     return (
         <SectionWrapper id="projects" className="bg-[#0D0D0D] py-24 md:py-32 relative overflow-hidden">
             {/* Subtle Ambient Glow */}
@@ -62,6 +73,7 @@ export const OtherProjects = () => {
                 <div className="flex flex-col gap-10 lg:gap-12">
                     {otherProjects.map((project, index) => {
                         const isHackathon = project.badge?.toLowerCase().includes("hackathon");
+                        const primaryUrl = project.links.external || project.links.github;
 
                         return (
                             <motion.div
@@ -71,7 +83,8 @@ export const OtherProjects = () => {
                                 transition={{ duration: 0.6, delay: index * 0.15 }}
                                 viewport={{ once: true }}
                                 whileHover={{ y: -6 }}
-                                className={`relative group rounded-3xl bg-[#141414]/95 backdrop-blur-md transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col lg:flex-row items-stretch ${
+                                onClick={() => openProject(primaryUrl)}
+                                className={`relative group rounded-3xl bg-[#141414]/95 backdrop-blur-md transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col lg:flex-row items-stretch cursor-pointer ${
                                     isHackathon
                                         ? "border border-[#D4AF37]/60 shadow-[0_0_35px_rgba(212,175,55,0.2)] hover:border-[#F4C430] hover:shadow-[0_0_45px_rgba(244,196,48,0.3)]"
                                         : "border border-white/10 hover:border-[#D4AF37]/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]"
@@ -90,7 +103,7 @@ export const OtherProjects = () => {
                                 {/* Left Side: Visual Project Preview Mockup */}
                                 <div className="w-full lg:w-[48%] xl:w-[46%] p-6 sm:p-8 flex items-center justify-center bg-black/50 border-b lg:border-b-0 lg:border-r border-white/10 relative rounded-t-3xl lg:rounded-tr-none lg:rounded-l-3xl">
                                     {project.image ? (
-                                        /* Real Image Preview (Busora) */
+                                        /* Real Image Preview */
                                         <div className="w-full h-full min-h-[240px] sm:min-h-[280px] lg:min-h-[300px] rounded-2xl overflow-hidden border border-white/10 bg-[#080808] flex flex-col shadow-xl relative group/preview">
                                             {/* Browser Window Header */}
                                             <div className="flex items-center justify-between px-4 py-2.5 bg-[#161616] border-b border-white/10">
@@ -101,7 +114,7 @@ export const OtherProjects = () => {
                                                 </div>
                                                 <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-black/70 border border-white/10 text-[11px] font-mono text-gray-300">
                                                     <Lock size={10} className="text-[#D4AF37]" />
-                                                    <span>busora.vercel.app</span>
+                                                    <span>{project.previewDomain || "live.app"}</span>
                                                 </div>
                                                 <div className="w-8" />
                                             </div>
@@ -117,54 +130,22 @@ export const OtherProjects = () => {
 
                                                 {/* Hover Action Overlay */}
                                                 <a
-                                                    href={project.links.external || project.links.github}
+                                                    href={primaryUrl}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
+                                                    onClick={(e) => e.stopPropagation()}
                                                     className="absolute inset-0 bg-black/65 backdrop-blur-sm opacity-0 group-hover/preview:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2"
                                                 >
                                                     <span className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F4C430] text-[#050505] font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2 transform hover:scale-105 transition-transform">
-                                                        <span>Preview App</span>
+                                                        <span>Open {project.title}</span>
                                                         <ExternalLink size={14} />
                                                     </span>
                                                 </a>
                                             </div>
                                         </div>
-                                    ) : project.id === "aiworksync" ? (
-                                        /* AIWorkSync Interactive Mockup */
-                                        <div className="w-full h-full min-h-[240px] sm:min-h-[280px] lg:min-h-[300px] rounded-2xl overflow-hidden border border-white/10 bg-[#080808] flex flex-col shadow-xl relative p-5 justify-between">
-                                            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                                                <div className="flex items-center gap-1.5">
-                                                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                                                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                                                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                                                </div>
-                                                <span className="text-[11px] font-mono text-gray-400">aiworksync.engine</span>
-                                                <Brain size={16} className="text-[#D4AF37]" />
-                                            </div>
-
-                                            <div className="space-y-3 my-auto py-2">
-                                                <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between">
-                                                    <div>
-                                                        <span className="text-[11px] text-gray-400 block font-mono">Semantic Matching</span>
-                                                        <span className="text-base font-bold text-white">Backend & AI Specialist</span>
-                                                    </div>
-                                                    <span className="text-xl font-bold font-serif text-[#F4C430]">98%</span>
-                                                </div>
-
-                                                <div className="p-3 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center gap-2.5">
-                                                    <Sparkles size={16} className="text-[#F4C430] shrink-0" />
-                                                    <span className="text-xs text-gray-200 font-medium">NLTK natural language profile analysis</span>
-                                                </div>
-                                            </div>
-
-                                            <div className="flex items-center justify-between text-[11px] font-mono text-gray-500 pt-2 border-t border-white/10">
-                                                <span>Engine: Python & Django</span>
-                                                <span className="text-[#F4C430] font-medium">● Online</span>
-                                            </div>
-                                        </div>
                                     ) : (
                                         /* AIVPA Interactive Mockup */
-                                        <div className="w-full h-full min-h-[240px] sm:min-h-[280px] lg:min-h-[300px] rounded-2xl overflow-hidden border border-white/10 bg-[#080808] flex flex-col shadow-xl relative p-5 justify-between">
+                                        <div className="w-full h-full min-h-[240px] sm:min-h-[280px] lg:min-h-[300px] rounded-2xl overflow-hidden border border-white/10 bg-[#080808] flex flex-col shadow-xl relative p-5 justify-between group/preview">
                                             <div className="flex items-center justify-between pb-3 border-b border-white/10">
                                                 <div className="flex items-center gap-1.5">
                                                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
@@ -207,19 +188,22 @@ export const OtherProjects = () => {
                                 {/* Right Side: Content Details & Actions */}
                                 <div className="w-full lg:w-[52%] xl:w-[54%] p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                                     <div>
-                                        {/* Header Row: Title & Badge */}
+                                        {/* Header Row: Title (Touch to Open Project) & Badge */}
                                         <div className="flex flex-wrap items-center gap-3 mb-3">
                                             <a
-                                                href={project.links.external || project.links.github}
+                                                href={primaryUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className={`text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight transition-all duration-300 ${
+                                                onClick={(e) => e.stopPropagation()}
+                                                title={`Touch to open ${project.title}`}
+                                                className={`inline-flex items-center gap-2 text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight transition-all duration-300 ${
                                                     isHackathon
                                                         ? "bg-gradient-to-r from-[#FFF1B8] via-[#F4C430] to-[#D4AF37] bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(212,175,55,0.4)] hover:brightness-110"
-                                                        : "text-white group-hover:text-[#F4C430]"
+                                                        : "text-white group-hover:text-[#F4C430] hover:underline decoration-[#D4AF37]/60 underline-offset-4"
                                                 }`}
                                             >
-                                                {project.title}
+                                                <span>{project.title}</span>
+                                                <ExternalLink size={18} className="text-[#D4AF37] opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                                             </a>
                                             {project.badge && (
                                                 <span
@@ -260,11 +244,12 @@ export const OtherProjects = () => {
                                                 href={project.links.external}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                onClick={(e) => e.stopPropagation()}
                                                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F4C430] hover:brightness-110 text-[#050505] font-bold text-xs sm:text-sm transition-all duration-300 shadow-md hover:shadow-[0_0_20px_rgba(212,175,55,0.45)] cursor-pointer"
                                             >
                                                 <ExternalLink size={15} />
                                                 <span>Live Demo</span>
-                                                {project.image && <span className="w-1.5 h-1.5 rounded-full bg-[#050505] animate-pulse ml-0.5" />}
+                                                <span className="w-1.5 h-1.5 rounded-full bg-[#050505] animate-pulse ml-0.5" />
                                             </a>
                                         )}
                                         {project.links.github && (
@@ -272,6 +257,7 @@ export const OtherProjects = () => {
                                                 href={project.links.github}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                onClick={(e) => e.stopPropagation()}
                                                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-gray-200 border border-white/15 hover:border-[#D4AF37]/60 font-medium text-xs sm:text-sm transition-all duration-300 shadow-sm cursor-pointer"
                                             >
                                                 <Github size={15} />
